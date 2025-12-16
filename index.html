@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Trap ❤️</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#ff0844,#ff416c);
+  font-family:Poppins,sans-serif;
+  overflow:hidden;
+}
+.card{
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(12px);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(255,0,0,.6);
+}
+h1{color:#fff;margin-bottom:25px}
+button{
+  padding:14px 35px;
+  font-size:18px;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  margin:10px;
+}
+.yes{background:#ff003c;color:#fff}
+.no{background:#fff;color:#ff003c;position:absolute}
+.popup{
+  position:fixed;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  padding:30px;
+  border-radius:15px;
+  display:none;
+  font-size:20px;
+  box-shadow:0 0 30px rgba(0,0,0,.4)
+}
+.hearts span{
+  position:fixed;
+  bottom:-20px;
+  font-size:24px;
+  animation:float 5s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>💖 DO YOU LOVE ME SHREYA? 💖</h1>
+  <button class="yes" onclick="yesClick()">YES ❤️</button>
+  <button class="no" id="no">NO 💔</button>
+</div>
+
+<div class="popup" id="error">❌ Wrong Answer 😜</div>
+<div class="popup" id="success">
+  🎉 Congratulations Shreya 🎉<br><br>
+  Aaj se aap dono <b>Husband & Wife</b> 💍❤️
+</div>
+
+<audio id="song" src="https://pagalfree.com/musics/128-Tum%20Se%20Hi%20-%20Jab%20We%20Met%20128%20Kbps.mp3"></audio>
+
+<script>
+const noBtn=document.getElementById("no");
+
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.left=Math.random()*80+"%";
+  noBtn.style.top=Math.random()*80+"%";
+});
+
+noBtn.onclick=()=>{
+  const e=document.getElementById("error");
+  e.style.display="block";
+  setTimeout(()=>e.style.display="none",1000);
+};
+
+function yesClick(){
+  document.getElementById("card").style.display="none";
+  document.getElementById("success").style.display="block";
+  document.getElementById("song").play();
+  heartRain();
+}
+
+function heartRain(){
+  setInterval(()=>{
+    const h=document.createElement("span");
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
